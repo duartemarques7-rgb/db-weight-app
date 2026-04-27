@@ -1,0 +1,19 @@
+# Unity Catalog Delta backend
+# ---------------------------
+# Fill these in after running setup/setup_uc_delta.py — the notebook prints the
+# exact values to paste here at the bottom of its run. You also need a serverless
+# SQL warehouse the app SP has CAN_USE on.
+
+backend: uc_delta
+
+uc_delta:
+  uc_catalog:       main
+  uc_schema:        jnj_packaging
+  sql_warehouse_id: "abcd1234efgh5678"   # serverless warehouse ID (string — quote it!)
+
+llm_endpoint: databricks-claude-sonnet-4-6
+
+app:
+  name:              jnj-packaging-tracker
+  source_code_path:  /Workspace/Apps/jnj-packaging-tracker
+  description:       "J&J Packaging Materials Tracker (AI + UC Delta)"

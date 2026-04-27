@@ -1,0 +1,18 @@
+command:
+- uvicorn
+- backend.main:app
+- --host
+- 0.0.0.0
+- --port
+- '8000'
+env:
+- name: STORE_BACKEND
+  value: uc_delta
+- name: UC_CATALOG
+  value: main
+- name: UC_SCHEMA
+  value: jnj_packaging
+- name: SQL_WAREHOUSE_ID
+  value: abcd1234efgh5678
+- name: LLM_ENDPOINT
+  value: databricks-claude-sonnet-4-6

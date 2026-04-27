@@ -1,0 +1,22 @@
+# Lakebase backend
+# -----------------
+# Fill these in after running setup/setup_lakebase.py — the notebook prints the
+# exact values to paste here at the bottom of its run.
+
+backend: lakebase
+
+lakebase:
+  pg_host:           ep-XXXXXXX.database.us-east-1.cloud.databricks.com
+  pg_database:       databricks_postgres
+  pg_schema:         jnj_packaging
+  pg_user:           00000000-0000-0000-0000-000000000000   # app SP client_id (UUID)
+  lakebase_endpoint: projects/<PROJECT_ID>/branches/<BRANCH_ID>/endpoints/<ENDPOINT_ID>
+
+# AI suggestion endpoint (any chat-style serving endpoint will do)
+llm_endpoint: databricks-claude-sonnet-4-6
+
+# Apps deployment
+app:
+  name:              jnj-packaging-tracker
+  source_code_path:  /Workspace/Apps/jnj-packaging-tracker
+  description:       "J&J Packaging Materials Tracker (AI + Lakebase autoscaling)"
